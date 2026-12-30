@@ -1,11 +1,11 @@
 # tm-forum-api
 
-![Version: 0.14.26](https://img.shields.io/badge/Version-0.14.26-informational?style=flat-square) ![AppVersion: 0.13.2](https://img.shields.io/badge/AppVersion-0.13.2-informational?style=flat-square)
+![Version: 0.14.27](https://img.shields.io/badge/Version-0.14.27-informational?style=flat-square) ![AppVersion: 0.13.2](https://img.shields.io/badge/AppVersion-0.13.2-informational?style=flat-square)
 A Helm chart for running the FIWARE TMForum-APIs
 
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | wistefan | <stefan.wiedemann@fiware.org> |  |
 
@@ -71,10 +71,10 @@ For all untouched values, the customized deployement will still use the defaults
 | apiProxy.additionalLabels | object | `{}` |  |
 | apiProxy.affinity | object | `{}` | affinity template ref: https://kubernetes.io/docs/concepts/configuration/assign-pod-node/#affinity-and-anti-affinity |
 | apiProxy.enabled | bool | `false` | should the proxy be deployed? |
-| apiProxy.image | object | `{"pullPolicy":"IfNotPresent","repository":"envoyproxy/envoy","tag":"v1.27-latest"}` | configuration to be used for the image of the proxy |
+| apiProxy.image | object | `{"pullPolicy":"IfNotPresent","repository":"envoyproxy/envoy","tag":"distroless-v1.39.6"}` | configuration to be used for the image of the proxy |
 | apiProxy.image.pullPolicy | string | `"IfNotPresent"` | pull policy to be used |
 | apiProxy.image.repository | string | `"envoyproxy/envoy"` | repository to get the proxy from |
-| apiProxy.image.tag | string | `"v1.27-latest"` | tag to be used |
+| apiProxy.image.tag | string | `"distroless-v1.39.6"` | tag to be used |
 | apiProxy.nodeSelector | object | `{}` | selector template ref: https://kubernetes.io/docs/user-guide/node-selection/ |
 | apiProxy.replicaCount | int | `1` | initial number of target replications, can be different if autoscaling is enabled |
 | apiProxy.resources | object | `{}` | api proxy resource requests and limits, we leave the default empty to make that a concious choice by the user. for the autoscaling to make sense, you should configure this. |
@@ -90,13 +90,14 @@ For all untouched values, the customized deployement will still use the defaults
 | apiProxy.updateStrategy.rollingUpdate.maxSurge | int | `1` | number of pods that can be created above the desired amount while updating |
 | apiProxy.updateStrategy.rollingUpdate.maxUnavailable | int | `0` | number of pods that can be unavailable while updating |
 | apiProxy.updateStrategy.type | string | `"RollingUpdate"` | type of the update |
-| apis | list | `[{"basePath":"/tmf-api/party/v4","image":"tmforum-party-catalog","name":"party-catalog"},{"basePath":"/tmf-api/customerBillManagement/v4","image":"tmforum-customer-bill-management","name":"customer-bill-management"},{"basePath":"/tmf-api/customerManagement/v4","image":"tmforum-customer-management","name":"customer-management"},{"basePath":"/tmf-api/productCatalogManagement/v4","image":"tmforum-product-catalog","name":"product-catalog"},{"basePath":"/tmf-api/productInventory/v4","image":"tmforum-product-inventory","name":"product-inventory"},{"basePath":"/tmf-api/productOrderingManagement/v4","image":"tmforum-product-ordering-management","name":"product-ordering-management"},{"basePath":"/tmf-api/resourceCatalog/v4","image":"tmforum-resource-catalog","name":"resource-catalog"},{"basePath":"/tmf-api/resourceFunctionActivation/v4","image":"tmforum-resource-function-activation","name":"resource-function-activation"},{"basePath":"/tmf-api/resourceInventoryManagement/v4","image":"tmforum-resource-inventory","name":"resource-inventory"},{"basePath":"/tmf-api/serviceCatalogManagement/v4","image":"tmforum-service-catalog","name":"service-catalog"},{"basePath":"/tmf-api/serviceInventory/v4","image":"tmforum-service-inventory","name":"service-inventory"},{"basePath":"/tmf-api/accountManagement/v4","image":"tmforum-account","name":"account-management"},{"basePath":"/tmf-api/agreementManagement/v4","image":"tmforum-agreement","name":"agreement-management"},{"basePath":"/tmf-api/partyRoleManagement/v4","image":"tmforum-party-role","name":"party-role"},{"basePath":"/tmf-api/usageManagement/v4","image":"tmforum-usage-management","name":"usage-management"},{"basePath":"/tmf-api/quote/v4","image":"tmforum-quote","name":"quote"}]` | be aware: when you change the image repositrory or the tag for an api, you have to provide both values for the changes to take effect |
+| apis | list | `[{"basePath":"/tmf-api/party/v4","image":"tmforum-party-catalog","name":"party-catalog"},{"basePath":"/tmf-api/customerBillManagement/v4","image":"tmforum-customer-bill-management","name":"customer-bill-management"},{"basePath":"/tmf-api/customerManagement/v4","image":"tmforum-customer-management","name":"customer-management"},{"basePath":"/tmf-api/productCatalogManagement/v4","image":"tmforum-product-catalog","name":"product-catalog"},{"basePath":"/tmf-api/productInventory/v4","image":"tmforum-product-inventory","name":"product-inventory"},{"basePath":"/tmf-api/productOrderingManagement/v4","image":"tmforum-product-ordering-management","name":"product-ordering-management"},{"basePath":"/tmf-api/resourceCatalog/v4","image":"tmforum-resource-catalog","name":"resource-catalog"},{"basePath":"/tmf-api/resourceFunctionActivation/v4","image":"tmforum-resource-function-activation","name":"resource-function-activation"},{"basePath":"/tmf-api/resourceInventoryManagement/v4","image":"tmforum-resource-inventory","name":"resource-inventory"},{"basePath":"/tmf-api/serviceCatalogManagement/v4","image":"tmforum-service-catalog","name":"service-catalog"},{"basePath":"/tmf-api/serviceInventory/v4","image":"tmforum-service-inventory","name":"service-inventory"},{"basePath":"/tmf-api/accountManagement/v4","image":"tmforum-account","name":"account-management"},{"basePath":"/tmf-api/agreementManagement/v4","image":"tmforum-agreement","name":"agreement-management"},{"basePath":"/tmf-api/partyRoleManagement/v4","image":"tmforum-party-role","name":"party-role"},{"basePath":"/tmf-api/usageManagement/v4","image":"tmforum-usage-management","name":"usage-management"},{"basePath":"/tmf-api/quote/v4","image":"tmforum-quote","name":"quote"},{"additionalEnvVars":[{"name":"S3_ENDPOINT","value":"https://the-s3-url"},{"name":"S3_BUCKET","value":"s3-bucket"},{"name":"S3_REGION","value":"eu-central-3"},{"name":"S3_KEY_PREFIX","value":"dev2"},{"name":"S3_MAX_CONTENT_SIZE","value":"15728640"},{"name":"MICRONAUT_SERVER_MAX_REQUEST_SIZE","value":"15728640"},{"name":"S3_ACCESS_KEY","valueFrom":{"secretKeyRef":{"key":"s3-access-key","name":"access-node-secret"}}},{"name":"S3_SECRET_KEY","valueFrom":{"secretKeyRef":{"key":"s3-secret-key","name":"access-node-secret"}}}],"basePath":"/tmf-api/document/v4","image":"tmforum-document-management","name":"document-management"}]` | be aware: when you change the image repositrory or the tag for an api, you have to provide both values for the changes to take effect |
+| apis[16].additionalEnvVars | list | `[{"name":"S3_ENDPOINT","value":"https://the-s3-url"},{"name":"S3_BUCKET","value":"s3-bucket"},{"name":"S3_REGION","value":"eu-central-3"},{"name":"S3_KEY_PREFIX","value":"dev2"},{"name":"S3_MAX_CONTENT_SIZE","value":"15728640"},{"name":"MICRONAUT_SERVER_MAX_REQUEST_SIZE","value":"15728640"},{"name":"S3_ACCESS_KEY","valueFrom":{"secretKeyRef":{"key":"s3-access-key","name":"access-node-secret"}}},{"name":"S3_SECRET_KEY","valueFrom":{"secretKeyRef":{"key":"s3-secret-key","name":"access-node-secret"}}}]` | replaces defaultConfig.additionalEnvVars for this api, needs an S3 bucket and the referenced secret |
 | autoscaling.enabled | bool | `false` | should autoscaling be enabled for the context broker |
 | autoscaling.maxReplicas | int | `10` | maximum number of running pods |
 | autoscaling.metrics | list | `[]` | metrics to react on |
 | autoscaling.minReplicas | int | `1` | minimum number of running pods |
 | defaultConfig.additionalAnnotations | object | `{}` | additional annotations for the deployment, if required |
-| defaultConfig.additionalEnvVars | list | `[{"name":"API_EXTENSION_ENABLED","value":"true"}]` | a list of additional env vars to be set, check the tm-forum api docu for all available options |
+| defaultConfig.additionalEnvVars | list | `[{"name":"API_EXTENSION_ENABLED","value":"true"},{"name":"MAPPING_STRICT_RELATIONSHIPS","value":"false"},{"name":"API_EXTENSION_PUT_ENABLED","value":"true"},{"name":"GENERAL_SPLIT_OR_VALUES","value":"false"},{"name":"GENERAL_REPLACE_ON_UPDATE","value":"true"},{"name":"GENERAL_ENCLOSE_QUERY","value":"false"}]` | a list of additional env vars to be set, check the tm-forum api docu for all available options |
 | defaultConfig.additionalLabels | object | `{}` | additional labels for the deployment, if required |
 | defaultConfig.affinity | object | `{}` | affinity template ref: https://kubernetes.io/docs/concepts/configuration/assign-pod-node/#affinity-and-anti-affinity |
 | defaultConfig.cache | object | `{"entities":{"expireAfterAccess":"2s","expireAfterWrite":"2s","maximumSize":1000},"subscriptions":{"expireAfterAccess":"14d","expireAfterWrite":"14d","maximumSize":1000}}` | cache config for connecting the broker |
@@ -110,10 +111,10 @@ For all untouched values, the customized deployement will still use the defaults
 | defaultConfig.cache.subscriptions.maximumSize | int | `1000` | maximum size of the cache |
 | defaultConfig.contextUrl | string | `"https://smartdatamodels.org/context.jsonld"` | default context to be used when contacting the context broker |
 | defaultConfig.endpointsPort | int | `9090` | metrics and health port |
-| defaultConfig.image | object | `{"pullPolicy":"IfNotPresent","repository":"docker.io/drllbl18","tag":"sbx_1.5.6"}` | configuration to be used for the image of the container |
+| defaultConfig.image | object | `{"pullPolicy":"IfNotPresent","repository":"docker.io/drllbl18","tag":"sbx_1.10.7"}` | configuration to be used for the image of the container |
 | defaultConfig.image.pullPolicy | string | `"IfNotPresent"` | pull policy to be used |
 | defaultConfig.image.repository | string | `"docker.io/drllbl18"` | repository to get the container from |
-| defaultConfig.image.tag | string | `"sbx_1.5.6"` | tag to be used, most of the time the apis will use the same version |
+| defaultConfig.image.tag | string | `"sbx_1.10.7"` | tag to be used, most of the time the apis will use the same version |
 | defaultConfig.livenessProbe.healthPath | string | `"/health/liveness"` | path to be used for the health check |
 | defaultConfig.livenessProbe.initialDelaySeconds | int | `30` |  |
 | defaultConfig.livenessProbe.periodSeconds | int | `10` |  |
@@ -176,4 +177,4 @@ For all untouched values, the customized deployement will still use the defaults
 | serviceAccount.create | bool | `false` | specifies if the account should be created |
 
 ----------------------------------------------
-Autogenerated from chart metadata using [helm-docs v1.14.2](https://github.com/norwoodj/helm-docs/releases/v1.14.2)
+Autogenerated from chart metadata using [helm-docs v1.16.1](https://github.com/norwoodj/helm-docs/releases/v1.16.1)
