@@ -139,13 +139,23 @@ defaultConfig:
   additionalEnvVars: 
     - name: API_EXTENSION_ENABLED
       value: "true"
+    - name: MAPPING_STRICT_RELATIONSHIPS
+      value: "false"
+    - name: API_EXTENSION_PUT_ENABLED
+      value: "true"
+    - name: GENERAL_SPLIT_OR_VALUES
+      value: "false"
+    - name: GENERAL_REPLACE_ON_UPDATE
+      value: "true"
+    - name: GENERAL_ENCLOSE_QUERY
+      value: "false"
 
   # -- configuration to be used for the image of the container
   image:
     # -- repository to get the container from
     repository: docker.io/drllbl18
     # -- tag to be used, most of the time the apis will use the same version
-    tag: sbx_1.5.6
+    tag: sbx_1.10.7
     # -- pull policy to be used
     pullPolicy: IfNotPresent
   # -- log level of the api
@@ -213,7 +223,7 @@ apiProxy:
     # -- repository to get the proxy from
     repository: envoyproxy/envoy
     # -- tag to be used
-    tag: v1.27-latest
+    tag: distroless-v1.39.6
     # -- pull policy to be used
     pullPolicy: IfNotPresent
   # -- configuration for the proxy service
@@ -332,6 +342,33 @@ apis:
   - name: quote
     image: tmforum-quote
     basePath: /tmf-api/quote/v4
+  - name: document-management
+    image: tmforum-document-management
+    basePath: /tmf-api/document/v4
+    # -- replaces defaultConfig.additionalEnvVars for this api, needs an S3 bucket and the referenced secret
+    additionalEnvVars:
+      - name: S3_ENDPOINT
+        value: "https://the-s3-url"
+      - name: S3_BUCKET
+        value: "s3-bucket"
+      - name: S3_REGION
+        value: "eu-central-3"
+      - name: S3_KEY_PREFIX
+        value: "dev2"
+      - name: S3_MAX_CONTENT_SIZE
+        value: "15728640"
+      - name: MICRONAUT_SERVER_MAX_REQUEST_SIZE
+        value: "15728640"
+      - name: S3_ACCESS_KEY
+        valueFrom:
+          secretKeyRef:
+            name: access-node-secret
+            key: s3-access-key
+      - name: S3_SECRET_KEY
+        valueFrom:
+          secretKeyRef:
+            name: access-node-secret
+            key: s3-secret-key
 
 ## configuration of redis caching. If it's disabled, the default in-memory cache will be used
 redis:
