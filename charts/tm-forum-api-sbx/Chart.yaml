@@ -11,9 +11,6 @@ keywords:
   - tmforum
 sources:
   - https://github.com/DOME-Marketplace/tmforum-api
-maintainers:
-  - name: wistefan
-    email: stefan.wiedemann@fiware.org
 annotations:
   charts.openshift.io/name: tm-forum-api
 dependencies:

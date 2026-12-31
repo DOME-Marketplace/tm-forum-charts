@@ -3,12 +3,6 @@
 ![Version: 0.14.27](https://img.shields.io/badge/Version-0.14.27-informational?style=flat-square) ![AppVersion: 0.13.2](https://img.shields.io/badge/AppVersion-0.13.2-informational?style=flat-square)
 A Helm chart for running the FIWARE TMForum-APIs
 
-## Maintainers
-
-| Name | Email | URL |
-| ---- | ------ | --- |
-| wistefan | <stefan.wiedemann@fiware.org> |  |
-
 ## Individual Configuration
 
 The chart deploys all configured APIs, using the same default-configuration for each of them to make the deployment easier. However, it also allows to overwrite

@@ -186,7 +186,3 @@ Version bumps are automated based on PR labels during the CI process.
 ## License
 
 This chart is maintained by the DOME Marketplace project.
-
-## Maintainers
-
-- Stefan Wiedemann (@wistefan) - stefan.wiedemann@fiware.org
